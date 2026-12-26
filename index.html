@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Europe Unmasked: The Great Mystery Quest</title>
+  <meta name="description" content="An international eTwinning project where students uncover European traditions, myths, and legends through interactive mysteries.">
+  
+  <!-- Google Fonts: Expressive serif display font & clean readable body font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Skip to main content link for keyboard accessibility -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Persistent Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-logo" aria-label="Europe Unmasked Home">
+        <svg class="logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="2"/>
+          <path d="M18 4V32M4 18H32" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>
+          <polygon points="18,8 22,18 18,28 14,18" fill="currentColor"/>
+          <circle cx="18" cy="18" r="3" fill="#f4ede0"/>
+        </svg>
+        <span class="brand-text">EUROPE <span class="brand-accent">UNMASKED</span></span>
+      </a>
+
+      <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#mission" class="nav-link">The Mission</a></li>
+          <li><a href="#worlds" class="nav-link">Mystery Worlds</a></li>
+          <li><a href="#quest" class="nav-link">How It Works</a></li>
+          <li><a href="#challenge" class="nav-link">The Challenge</a></li>
+          <li><a href="#teachers" class="nav-link">For Teachers</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- SECTION 1 – HERO -->
+    <section class="hero-section" id="hero">
+      <div class="hero-bg-overlay" aria-hidden="true">
+        <!-- Decorative antique compass & cartographic grid SVG -->
+        <svg class="hero-map-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="map-grid" width="80" height="80" patternUnits="userSpaceOnUse">
+              <path d="M 80 0 L 0 0 0 80" fill="none" stroke="rgba(197, 160, 89, 0.12)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1200" height="700" fill="url(#map-grid)"/>
+          <circle cx="600" cy="350" r="240" fill="none" stroke="rgba(197, 160, 89, 0.18)" stroke-width="1.5" stroke-dasharray="6 6"/>
+          <circle cx="600" cy="350" r="380" fill="none" stroke="rgba(197, 160, 89, 0.1)" stroke-width="1"/>
+          <path d="M 100 500 Q 400 180 650 320 T 1120 200" fill="none" stroke="rgba(197, 160, 89, 0.28)" stroke-width="2" stroke-dasharray="8 8"/>
+          <g transform="translate(1020, 520)" opacity="0.22" stroke="#c5a059" fill="none">
+            <circle cx="0" cy="0" r="75" stroke-width="2"/>
+            <circle cx="0" cy="0" r="65" stroke-width="1"/>
+            <polygon points="0,-90 12,0 0,90 -12,0" fill="#c5a059"/>
+            <polygon points="-90,0 0,-12 90,0 0,12" fill="none" stroke-width="1.5"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-badge">International eTwinning Project</div>
+        <h1 class="hero-title">EUROPE UNMASKED</h1>
+        <p class="hero-subtitle">The Great Mystery Quest</p>
+        <p class="hero-tagline">One continent. Many traditions. Countless mysteries. <em>Can you solve them all?</em></p>
+        <p class="hero-hook">Every tradition hides a story. Every mystery has clues. Are you ready to uncover Europe's secrets?</p>
+
+        <div class="hero-cta-group">
+          <a href="#teachers" class="btn btn-primary btn-lg">I'm a Teacher – Join the Project</a>
+          <a href="#challenge" class="btn btn-secondary btn-lg">I'm a Student – Explore the Mystery</a>
+        </div>
+      </div>
+
+      <div class="hero-scroll-indicator" aria-hidden="true">
+        <span class="scroll-text">Scroll to investigate</span>
+        <span class="scroll-arrow">↓</span>
+      </div>
+    </section>
+
+    <!-- SECTION 2 – THE MISSION -->
+    <section class="section mission-section" id="mission">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Chapter I</span>
+          <h2 class="section-title">The Mission</h2>
+          <div class="ornament-divider" aria-hidden="true"><span>✦</span></div>
+        </div>
+
+        <div class="mission-grid">
+          <div class="mission-narrative">
+            <p class="lead-text">
+              Across Europe, centuries-old festivals, whispered legends, and curious local customs hold secrets waiting to be deciphered.
+            </p>
+            <p>
+              In <strong>Europe Unmasked</strong>, students aged 15–16 from different European countries join forces in international teams. Your mission is two-fold: become <strong>cultural researchers and storytellers</strong> who transform real traditions into intriguing mysteries written in English, and then become <strong>investigators</strong> who decode the clues created by partner teams across the continent.
+            </p>
+            <p>
+              Together, every participating class helps build the <em>Virtual Museum of European Mysteries</em>—an interactive archive of stories, clues, and discoveries.
+            </p>
+          </div>
+
+          <div class="mission-pillars">
+            <ul class="pillars-list">
+              <li class="pillar-item">
+                <span class="pillar-icon" aria-hidden="true">🧭</span>
+                <div>
+                  <h3>Discover European cultures</h3>
+                  <p>Uncover real heritage beyond standard tourist guides.</p>
+                </div>
+              </li>
+              <li class="pillar-item">
+                <span class="pillar-icon" aria-hidden="true">🤝</span>
+                <div>
+                  <h3>Work with international teammates</h3>
+                  <p>Collaborate in mixed teams across borders.</p>
+                </div>
+              </li>
+              <li class="pillar-item">
+                <span class="pillar-icon" aria-hidden="true">✒️</span>
+                <div>
+                  <h3>Create mysteries in English</h3>
+                  <p>Craft suspenseful stories and clever progressive clues.</p>
+                </div>
+              </li>
+              <li class="pillar-item">
+                <span class="pillar-icon" aria-hidden="true">🔍</span>
+                <div>
+                  <h3>Solve challenges together</h3>
+                  <p>Analyze clues, discuss theories, and crack the cases.</p>
+                </div>
+              </li>
+              <li class="pillar-item">
+                <span class="pillar-icon" aria-hidden="true">✨</span>
+                <div>
+                  <h3>Learn through creativity</h3>
+                  <p>Blend research, storytelling, and digital design.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 – FOUR MYSTERY WORLDS -->
+    <section class="section worlds-section" id="worlds">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Chapter II</span>
+          <h2 class="section-title">Four Mystery Worlds</h2>
+          <p class="section-subtitle">Select any dossier card below to unseal its secrets and discover what lies inside.</p>
+          <div class="ornament-divider" aria-hidden="true"><span>✦</span></div>
+        </div>
+
+        <div class="worlds-grid">
+          <!-- Card 1: Festivals & Celebrations -->
+          <article class="world-card" tabindex="0" role="button" aria-expanded="false" data-world="festivals">
+            <div class="world-card-inner">
+              <div class="world-card-front theme-burgundy has-bg-image">
+                <img src="images/image1.jpeg" alt="" class="world-bg-img" aria-hidden="true">
+                <div class="world-card-overlay" aria-hidden="true"></div>
+                <span class="world-number">Dossier 01</span>
+                <h3 class="world-title">Festivals &amp; Celebrations</h3>
+                <p class="world-summary">Discover unusual celebrations, colourful festivals and fascinating traditions.</p>
+                <span class="card-action-hint">Click to unseal dossier →</span>
+              </div>
+              <div class="world-card-back">
+                <span class="dossier-stamp">UNSEALED</span>
+                <h3>Festivals &amp; Celebrations</h3>
+                <p>From masked winter carnivals to midsummer bonfires and centuries-old harvest rituals, students investigate why communities celebrate the way they do—and hide the festival's identity behind clever clues.</p>
+                <p class="card-back-tip"><strong>Investigator tip:</strong> Look closely at dates, costumes, music, and symbolic foods.</p>
+                <span class="card-action-hint">Click to close dossier ↺</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Myths & Creatures -->
+          <article class="world-card" tabindex="0" role="button" aria-expanded="false" data-world="myths">
+            <div class="world-card-inner">
+              <div class="world-card-front theme-forest has-bg-image">
+                <img src="images/image2.jpeg" alt="" class="world-bg-img" aria-hidden="true">
+                <div class="world-card-overlay" aria-hidden="true"></div>
+                <span class="world-number">Dossier 02</span>
+                <h3 class="world-title">Myths &amp; Creatures</h3>
+                <p class="world-summary">Meet legendary beings, mysterious creatures and supernatural stories.</p>
+                <span class="card-action-hint">Click to unseal dossier →</span>
+              </div>
+              <div class="world-card-back">
+                <span class="dossier-stamp">UNSEALED</span>
+                <h3>Myths &amp; Creatures</h3>
+                <p>Deep forests, misty mountains, and coastal caves are home to Europe's folklore. Teams research mysterious beings—protective spirits, shapeshifters, or mischievous guardians—and challenge others to name them.</p>
+                <p class="card-back-tip"><strong>Investigator tip:</strong> Pay attention to habitats, warnings, and magical powers.</p>
+                <span class="card-action-hint">Click to close dossier ↺</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Legends & Heroes -->
+          <article class="world-card" tabindex="0" role="button" aria-expanded="false" data-world="legends">
+            <div class="world-card-inner">
+              <div class="world-card-front theme-navy has-bg-image">
+                <img src="images/image3.jpeg" alt="" class="world-bg-img" aria-hidden="true">
+                <div class="world-card-overlay" aria-hidden="true"></div>
+                <span class="world-number">Dossier 03</span>
+                <h3 class="world-title">Legends &amp; Heroes</h3>
+                <p class="world-summary">Explore extraordinary characters, ancient tales and local heroes.</p>
+                <span class="card-action-hint">Click to unseal dossier →</span>
+              </div>
+              <div class="world-card-back">
+                <span class="dossier-stamp">UNSEALED</span>
+                <h3>Legends &amp; Heroes</h3>
+                <p>Every region remembers unforgettable figures whose stories blur the line between history and legend. Teams craft atmospheric tales about their feats, riddles, and lasting legacy.</p>
+                <p class="card-back-tip"><strong>Investigator tip:</strong> Watch for famous landmarks, objects, and historic eras.</p>
+                <span class="card-action-hint">Click to close dossier ↺</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: Strange Customs & Traditions -->
+          <article class="world-card" tabindex="0" role="button" aria-expanded="false" data-world="customs">
+            <div class="world-card-inner">
+              <div class="world-card-front theme-gold has-bg-image">
+                <img src="images/image4.jpeg" alt="" class="world-bg-img" aria-hidden="true">
+                <div class="world-card-overlay" aria-hidden="true"></div>
+                <span class="world-number">Dossier 04</span>
+                <h3 class="world-title">Strange Customs &amp; Traditions</h3>
+                <p class="world-summary">Uncover surprising habits, curious rituals and unique cultural practices.</p>
+                <span class="card-action-hint">Click to unseal dossier →</span>
+              </div>
+              <div class="world-card-back">
+                <span class="dossier-stamp">UNSEALED</span>
+                <h3>Strange Customs &amp; Traditions</h3>
+                <p>Why do people knock on wood, hide coins in bread, or perform unusual greeting rituals? Explore everyday superstitions and surprising local customs that spark curiosity across Europe.</p>
+                <p class="card-back-tip"><strong>Investigator tip:</strong> Notice the beliefs about luck, seasons, and daily life.</p>
+                <span class="card-action-hint">Click to close dossier ↺</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 – HOW THE QUEST WORKS -->
+    <section class="section quest-section" id="quest">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Chapter III</span>
+          <h2 class="section-title">How the Quest Works</h2>
+          <p class="section-subtitle">A flexible four-stage journey designed for international collaboration.</p>
+          <div class="ornament-divider" aria-hidden="true"><span>✦</span></div>
+        </div>
+
+        <p class="quest-flexibility-note">
+          The project is organised around <strong>four main working stages</strong> rather than a rigid calendar. The pace and time between sessions are agreed flexibly by participating teachers. Students work in mixed international teams both during shared live sessions and asynchronously.
+        </p>
+
+        <div class="timeline-grid">
+          <div class="timeline-step">
+            <div class="step-badge">1</div>
+            <h3 class="step-title">Meet &amp; Choose</h3>
+            <p>Meet your international teammates, discover the project themes and choose a European tradition, myth or legend.</p>
+          </div>
+
+          <div class="timeline-step">
+            <div class="step-badge">2</div>
+            <h3 class="step-title">Investigate &amp; Draft</h3>
+            <p>Research your chosen topic and transform what you discover into a short mystery story in English, with three progressive clues.</p>
+          </div>
+
+          <div class="timeline-step">
+            <div class="step-badge">3</div>
+            <h3 class="step-title">Create &amp; Exchange</h3>
+            <p>Turn your mystery into a creative digital presentation, including a visual element, and share it in the Virtual Museum of European Mysteries.</p>
+          </div>
+
+          <div class="timeline-step">
+            <div class="step-badge">4</div>
+            <h3 class="step-title">The Great Mystery Quest</h3>
+            <p>Investigate the mysteries created by other teams, use the clues, submit your answers and discover the solutions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 – THE MYSTERY CHALLENGE -->
+    <section class="section challenge-section" id="challenge">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Chapter IV</span>
+          <h2 class="section-title">The Mystery Challenge</h2>
+          <p class="section-subtitle">Every case in the Virtual Museum contains a short mystery story, three progressive clues, and a visual hint that doesn't give away the answer.</p>
+          <div class="ornament-divider" aria-hidden="true"><span>✦</span></div>
+        </div>
+
+        <!-- Interactive Fictional Demonstration -->
+        <div class="demo-case-card">
+          <div class="demo-case-header">
+            <span class="demo-label">Fictional Demonstration Case #000</span>
+            <h3 class="demo-case-title">The Case of the Lanterns That Never Sleep</h3>
+            <p class="demo-case-story">
+              “In a fictional mountain town called <em>Vaeloria</em>, residents gather once a year at twilight. Nobody speaks above a whisper until a single brass bell echoes from the valley. Suddenly, hundreds of folded paper stars drift upward into the night sky—each carrying a secret wish written in silver ink.”
+            </p>
+          </div>
+
+          <div class="clues-controls">
+            <p class="clues-instruction">Test your detective skills! Reveal the clues in order from hardest to easiest:</p>
+            <div class="clue-buttons-row">
+              <button type="button" class="clue-btn" data-clue="1" aria-expanded="false" aria-controls="clue-panel-1">
+                <span class="clue-btn-num">Clue 1</span>
+                <span class="clue-btn-diff">Difficult</span>
+              </button>
+              <button type="button" class="clue-btn" data-clue="2" aria-expanded="false" aria-controls="clue-panel-2">
+                <span class="clue-btn-num">Clue 2</span>
+                <span class="clue-btn-diff">More Revealing</span>
+              </button>
+              <button type="button" class="clue-btn" data-clue="3" aria-expanded="false" aria-controls="clue-panel-3">
+                <span class="clue-btn-num">Clue 3</span>
+                <span class="clue-btn-diff">Final Clue</span>
+              </button>
+            </div>
+
+            <div class="clue-panels-container">
+              <div class="clue-panel" id="clue-panel-1" hidden>
+                <strong>Clue 1 (Difficult):</strong> The tradition always takes place on the first cold night after the final autumn harvest, when the moon is hidden behind the clouds.
+              </div>
+              <div class="clue-panel" id="clue-panel-2" hidden>
+                <strong>Clue 2 (More revealing):</strong> Local bakers prepare a spiced ring-shaped bread shaped like a key, said to unlock good fortune for the coming winter.
+              </div>
+              <div class="clue-panel" id="clue-panel-3" hidden>
+                <strong>Clue 3 (Final clue):</strong> In the centre of the town square stands a carved stone owl—the ancient symbol of <em>The Night of Silent Stars</em>.
+              </div>
+            </div>
+
+            <div class="demo-actions">
+              <button type="button" class="btn btn-outline-light" id="reveal-solution-btn" aria-expanded="false" aria-controls="solution-box">
+                Reveal Fictional Solution
+              </button>
+              <button type="button" class="btn btn-text-light" id="reset-clues-btn">Reset Demonstration</button>
+            </div>
+
+            <div class="solution-box" id="solution-box" hidden>
+              <h4>Case Solved! (Fictional Example)</h4>
+              <p>The mystery describes <strong>The Night of Silent Stars</strong> in the fictional town of Vaeloria. In the real project, every clue will lead students to an authentic European tradition, myth, legend, or custom!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two Playful Leaderboards -->
+        <div class="leaderboards-grid">
+          <div class="leaderboard-card">
+            <div class="leaderboard-icon" aria-hidden="true">🖋️</div>
+            <h3>Mystery Creators</h3>
+            <p>Recognising creativity, storytelling flair, atmospheric visual hints, and the overall quality of the mysteries created by each team.</p>
+          </div>
+          <div class="leaderboard-card">
+            <div class="leaderboard-icon" aria-hidden="true">🔎</div>
+            <h3>Mystery Solvers</h3>
+            <p>Celebrating successful investigations, clever detective teamwork, and well-supported answers submitted during the Great Mystery Quest.</p>
+          </div>
+        </div>
+        <p class="leaderboard-disclaimer">
+          <em>Note: The leaderboards are purely for fun, motivation, and friendly celebration—they do not determine academic grades.</em>
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 6 – FOR TEACHERS -->
+    <section class="section teachers-section" id="teachers">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Chapter V</span>
+          <h2 class="section-title">For Teachers</h2>
+          <p class="section-subtitle">Practical information for educators interested in joining this eTwinning collaboration.</p>
+          <div class="ornament-divider" aria-hidden="true"><span>✦</span></div>
+        </div>
+
+        <!-- Prominent Teacher Contact Banner (configured via config.js & admin.html) -->
+        <div class="teacher-cta-featured" id="teacher-contact-banner">
+          <div class="teacher-cta-content">
+            <span class="cta-featured-badge">Now Recruiting Partner Schools</span>
+            <h3 id="teacher-contact-title">Interested in joining? Get in touch!</h3>
+            <p id="teacher-contact-desc">Partner schools, confirmed dates, and registration details will be published here as the project opens.</p>
+          </div>
+          <div class="teacher-cta-actions">
+            <a id="teacher-contact-email-btn" href="mailto:placeholder@etwinning-project.org" class="btn btn-primary">Contact Coordinator</a>
+            <a id="teacher-contact-link-btn" href="https://school-education.ec.europa.eu/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Visit eTwinning Project Page</a>
+          </div>
+        </div>
+
+        <div class="teachers-layout">
+          <div class="teachers-info-card">
+            <h3>Project Overview</h3>
+            <dl class="specs-list">
+              <div class="spec-row">
+                <dt>Project type</dt>
+                <dd>International eTwinning collaboration</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Students</dt>
+                <dd>4th year of ESO / equivalent secondary education, approximately 15–16 years old</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Subject</dt>
+                <dd>English</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Language of collaboration</dt>
+                <dd>English</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Participants</dt>
+                <dd>Students working in mixed international teams</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Project focus</dt>
+                <dd>European cultural heritage, communication, creativity and collaboration</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Main outcomes</dt>
+                <dd>Digital mystery presentations and a shared Virtual Museum of European Mysteries</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="teachers-objectives-card">
+            <h3>Main Learning Objectives</h3>
+            <ul class="objectives-list">
+              <li>Improve English communication skills in an authentic international context.</li>
+              <li>Develop intercultural awareness and appreciation of European heritage.</li>
+              <li>Research, evaluate, and interpret cultural information.</li>
+              <li>Develop storytelling, critical thinking, and digital creativity.</li>
+              <li>Practise teamwork, responsibility, and international collaboration.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7 – FINAL CALL TO ACTION -->
+    <section class="section final-cta-section" id="join">
+      <div class="container final-cta-content">
+        <span class="section-kicker light">The Adventure Awaits</span>
+        <h2 class="final-cta-title">Europe is full of stories waiting to be discovered.</h2>
+        <p class="final-cta-subtitle">Are you ready to unmask them?</p>
+        <div class="hero-cta-group">
+          <a href="#teachers" class="btn btn-primary btn-lg">Join the Project</a>
+          <a href="#worlds" class="btn btn-secondary btn-lg">Start Exploring</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>EUROPE UNMASKED: The Great Mystery Quest</strong>
+        <p>An international eTwinning project celebrating European cultural heritage.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#mission">The Mission</a>
+        <a href="#worlds">Mystery Worlds</a>
+        <a href="#quest">How It Works</a>
+        <a href="#challenge">The Challenge</a>
+        <a href="#teachers">For Teachers</a>
+      </div>
+      <p class="footer-note">Designed for collaboration, curiosity, and discovery. No confirmed partner schools, dates, or external contact details are listed on this preview.</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

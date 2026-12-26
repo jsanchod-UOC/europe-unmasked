@@ -1,0 +1,1296 @@
+/* ==========================================================================
+   EUROPE UNMASKED: THE GREAT MYSTERY QUEST
+   Complete Stylesheet (Vanilla CSS3)
+   Palette: Aged paper, deep navy, burgundy, muted gold, forest green
+   ========================================================================== */
+
+:root {
+  /* Color Tokens */
+  --bg-parchment: #f4ede0;
+  --bg-parchment-alt: #ece2cf;
+  --bg-navy: #0e1e36;
+  --bg-navy-dark: #091324;
+  --bg-navy-light: #162a4a;
+  --accent-gold: #c5a059;
+  --accent-gold-light: #dec07d;
+  --accent-gold-dark: #9c7a36;
+  --accent-burgundy: #6b1d2f;
+  --accent-forest: #1f4a3c;
+  --text-dark: #1d2430;
+  --text-muted: #525d6e;
+  --text-light: #f4ede0;
+  --text-light-muted: #cfd6e0;
+  --border-subtle: rgba(197, 160, 89, 0.3);
+
+  /* Typography */
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-serif: 'Lora', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Spacing & Layout */
+  --container-max: 1180px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-soft: 0 12px 32px rgba(9, 19, 36, 0.08);
+  --shadow-strong: 0 20px 48px rgba(9, 19, 36, 0.22);
+  --transition: 0.25s ease;
+}
+
+/* ==========================================================================
+   Reset & Base Styles
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-parchment);
+  color: var(--text-dark);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  color: var(--bg-navy);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  background: var(--bg-navy);
+  color: var(--text-light);
+  padding: 0.65rem 1.2rem;
+  border-radius: var(--radius-sm);
+  z-index: 2000;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.55rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 2px solid transparent;
+  transition: transform var(--transition), background-color var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-lg {
+  padding: 0.95rem 1.9rem;
+  font-size: 1rem;
+}
+
+.btn-primary {
+  background-color: var(--accent-gold);
+  color: var(--bg-navy-dark);
+  border-color: var(--accent-gold);
+  box-shadow: 0 6px 18px rgba(197, 160, 89, 0.28);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-gold-light);
+  border-color: var(--accent-gold-light);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--text-light);
+  border-color: rgba(244, 237, 224, 0.55);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(244, 237, 224, 0.12);
+  border-color: var(--text-light);
+}
+
+.btn-outline-light {
+  background: transparent;
+  color: var(--accent-gold-light);
+  border-color: var(--accent-gold);
+}
+
+.btn-outline-light:hover {
+  background: var(--accent-gold);
+  color: var(--bg-navy-dark);
+}
+
+.btn-text-light {
+  background: transparent;
+  color: var(--text-light-muted);
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.btn-text-light:hover {
+  color: var(--text-light);
+  transform: none;
+}
+
+.btn-outline-dark {
+  background: transparent;
+  color: var(--bg-navy);
+  border-color: rgba(14, 30, 54, 0.28);
+}
+
+.btn-outline-dark:hover {
+  background: rgba(14, 30, 54, 0.06);
+  border-color: var(--bg-navy);
+}
+
+/* ==========================================================================
+   Header & Navigation
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 1.1rem 0;
+  transition: background-color var(--transition), padding var(--transition), box-shadow var(--transition);
+}
+
+.site-header.scrolled {
+  background-color: rgba(9, 19, 36, 0.96);
+  backdrop-filter: blur(8px);
+  padding: 0.75rem 0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.22);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--text-light);
+}
+
+.logo-icon {
+  width: 34px;
+  height: 34px;
+  color: var(--accent-gold);
+  flex-shrink: 0;
+}
+
+.brand-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+}
+
+.brand-accent {
+  color: var(--accent-gold);
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 1.6rem;
+}
+
+.nav-link {
+  color: var(--text-light-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color var(--transition);
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent-gold);
+  transition: width var(--transition);
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--text-light);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  width: 100%;
+}
+
+.mobile-menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 1px solid rgba(197, 160, 89, 0.4);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+}
+
+.hamburger-bar {
+  width: 100%;
+  height: 2px;
+  background-color: var(--text-light);
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   Section Defaults
+   ========================================================================== */
+.section {
+  padding: 5.5rem 0;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 3.25rem;
+}
+
+.section-kicker {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--accent-burgundy);
+  margin-bottom: 0.65rem;
+}
+
+.section-kicker.light {
+  color: var(--accent-gold-light);
+}
+
+.section-title {
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  margin-bottom: 0.85rem;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  color: var(--accent-gold);
+}
+
+.ornament-divider::before,
+.ornament-divider::after {
+  content: '';
+  width: 64px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+}
+
+/* ==========================================================================
+   SECTION 1 – HERO
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7.5rem 0 5rem;
+  background: radial-gradient(circle at 50% 35%, #193156 0%, var(--bg-navy) 55%, var(--bg-navy-dark) 100%);
+  color: var(--text-light);
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-map-svg {
+  width: 100%;
+  height: 100%;
+  opacity: 0.9;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 0.4rem 1.1rem;
+  border: 1px solid rgba(197, 160, 89, 0.5);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--accent-gold-light);
+  background: rgba(9, 19, 36, 0.45);
+  margin-bottom: 1.5rem;
+}
+
+.hero-title {
+  color: var(--text-light);
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.4rem;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+}
+
+.hero-subtitle {
+  font-family: var(--font-display);
+  color: var(--accent-gold);
+  font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.hero-tagline {
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  color: var(--text-light);
+  margin-bottom: 0.9rem;
+}
+
+.hero-hook {
+  color: var(--text-light-muted);
+  font-size: 1rem;
+  max-width: 600px;
+  margin: 0 auto 2.3rem;
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 1.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  color: rgba(244, 237, 224, 0.55);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   SECTION 2 – THE MISSION
+   ========================================================================== */
+.mission-section {
+  background-color: var(--bg-parchment);
+}
+
+.mission-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.mission-narrative .lead-text {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  color: var(--bg-navy);
+  margin-bottom: 1.2rem;
+  line-height: 1.55;
+}
+
+.mission-narrative p + p {
+  margin-top: 1rem;
+  color: var(--text-muted);
+}
+
+.pillars-list {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+
+.pillar-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: #fbf7ef;
+  padding: 1.05rem 1.2rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(197, 160, 89, 0.25);
+  box-shadow: var(--shadow-soft);
+}
+
+.pillar-icon {
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.pillar-item h3 {
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--bg-navy);
+  margin-bottom: 0.15rem;
+}
+
+.pillar-item p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   SECTION 3 – FOUR MYSTERY WORLDS (3D Flip Cards + Mirror Fix)
+   ========================================================================== */
+.worlds-section {
+  background-color: var(--bg-parchment-alt);
+  border-top: 1px solid rgba(197, 160, 89, 0.2);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+}
+
+.worlds-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.world-card {
+  perspective: 1200px;
+  height: 410px;
+  cursor: pointer;
+  outline: none;
+}
+
+.world-card:focus-visible .world-card-inner {
+  box-shadow: 0 0 0 3px var(--accent-gold);
+  border-radius: var(--radius-md);
+}
+
+.world-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: var(--radius-md);
+}
+
+.world-card.is-flipped .world-card-inner {
+  transform: rotateY(180deg);
+}
+
+.world-card-front,
+.world-card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.world-card-front {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.6rem 1.35rem;
+  color: var(--text-light);
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+.world-card-back {
+  transform: rotateY(180deg);
+  background: var(--bg-navy);
+  color: var(--text-light);
+  padding: 1.65rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(197, 160, 89, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.world-card.is-flipped .world-card-front {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.world-card.is-flipped .world-card-back {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.theme-burgundy { background-color: var(--accent-burgundy); }
+.theme-forest   { background-color: var(--accent-forest); }
+.theme-navy     { background-color: var(--bg-navy); }
+.theme-gold     { background-color: #6f5222; }
+
+.world-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  transition: transform 0.5s ease;
+}
+
+.world-card:hover .world-bg-img {
+  transform: scale(1.04);
+}
+
+.world-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(9, 19, 36, 0.9) 0%,
+    rgba(9, 19, 36, 0.45) 45%,
+    rgba(9, 19, 36, 0.1) 100%
+  );
+  z-index: 1;
+}
+
+.world-number,
+.world-title,
+.world-summary,
+.world-card-front .card-action-hint {
+  position: relative;
+  z-index: 2;
+}
+
+.world-number {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--accent-gold-light);
+  margin-bottom: 0.35rem;
+}
+
+.world-title {
+  color: var(--text-light);
+  font-size: 1.32rem;
+  margin-bottom: 0.45rem;
+}
+
+.world-summary {
+  font-size: 0.88rem;
+  color: rgba(244, 237, 224, 0.9);
+  line-height: 1.45;
+  margin-bottom: 0.9rem;
+}
+
+.card-action-hint {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-gold-light);
+  margin-top: auto;
+}
+
+.dossier-stamp {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--accent-gold);
+  color: var(--accent-gold-light);
+  border-radius: 3px;
+  margin-bottom: 1rem;
+}
+
+.world-card-back h3 {
+  color: var(--accent-gold-light);
+  font-size: 1.2rem;
+  margin-bottom: 0.7rem;
+}
+
+.world-card-back p {
+  font-size: 0.88rem;
+  color: var(--text-light-muted);
+  margin-bottom: 0.85rem;
+  line-height: 1.55;
+}
+
+.card-back-tip {
+  background: rgba(197, 160, 89, 0.12);
+  border-left: 3px solid var(--accent-gold);
+  padding: 0.6rem 0.75rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.82rem;
+  color: var(--text-light);
+}
+
+/* ==========================================================================
+   SECTION 4 – HOW THE QUEST WORKS
+   ========================================================================== */
+.quest-section {
+  background-color: var(--bg-parchment);
+}
+
+.quest-flexibility-note {
+  max-width: 780px;
+  margin: -1.5rem auto 2.75rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.timeline-step {
+  background: #fbf7ef;
+  padding: 1.8rem 1.45rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(197, 160, 89, 0.3);
+  box-shadow: var(--shadow-soft);
+  position: relative;
+}
+
+.step-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--bg-navy);
+  color: var(--accent-gold-light);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.1rem;
+}
+
+.step-title {
+  font-size: 1.15rem;
+  margin-bottom: 0.65rem;
+}
+
+.timeline-step p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   SECTION 5 – THE MYSTERY CHALLENGE
+   ========================================================================== */
+.challenge-section {
+  background: linear-gradient(180deg, var(--bg-navy) 0%, var(--bg-navy-dark) 100%);
+  color: var(--text-light);
+}
+
+.challenge-section .section-title {
+  color: var(--text-light);
+}
+
+.challenge-section .section-kicker {
+  color: var(--accent-gold-light);
+}
+
+.challenge-section .section-subtitle {
+  color: var(--text-light-muted);
+}
+
+.demo-case-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(197, 160, 89, 0.35);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem;
+  margin-bottom: 2.5rem;
+  box-shadow: var(--shadow-strong);
+}
+
+.demo-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent-gold-light);
+  margin-bottom: 0.5rem;
+}
+
+.demo-case-title {
+  color: var(--text-light);
+  font-size: 1.55rem;
+  margin-bottom: 0.9rem;
+}
+
+.demo-case-story {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  color: var(--text-light-muted);
+  border-left: 3px solid var(--accent-gold);
+  padding-left: 1.15rem;
+  margin-bottom: 1.85rem;
+}
+
+.clues-instruction {
+  font-size: 0.92rem;
+  color: var(--accent-gold-light);
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.clue-buttons-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.clue-btn {
+  background: rgba(14, 30, 54, 0.85);
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  color: var(--text-light);
+  padding: 0.95rem 1rem;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.clue-btn:hover,
+.clue-btn[aria-expanded="true"] {
+  background: rgba(197, 160, 89, 0.18);
+  border-color: var(--accent-gold-light);
+  transform: translateY(-2px);
+}
+
+.clue-btn-num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--accent-gold-light);
+}
+
+.clue-btn-diff {
+  font-size: 0.78rem;
+  color: var(--text-light-muted);
+}
+
+.clue-panels-container {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.clue-panel {
+  background: rgba(244, 237, 224, 0.08);
+  border: 1px solid rgba(197, 160, 89, 0.28);
+  border-radius: var(--radius-sm);
+  padding: 0.95rem 1.15rem;
+  font-size: 0.95rem;
+  color: var(--text-light);
+}
+
+.demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.solution-box {
+  margin-top: 1.25rem;
+  background: rgba(31, 74, 60, 0.45);
+  border: 1px solid rgba(120, 200, 165, 0.45);
+  border-radius: var(--radius-md);
+  padding: 1.2rem 1.4rem;
+}
+
+.solution-box h4 {
+  color: #a9e5cb;
+  margin-bottom: 0.4rem;
+}
+
+.leaderboards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.leaderboard-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(197, 160, 89, 0.28);
+  border-radius: var(--radius-md);
+  padding: 1.6rem;
+}
+
+.leaderboard-icon {
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.leaderboard-card h3 {
+  color: var(--accent-gold-light);
+  margin-bottom: 0.45rem;
+}
+
+.leaderboard-card p {
+  color: var(--text-light-muted);
+  font-size: 0.92rem;
+}
+
+.leaderboard-disclaimer {
+  text-align: center;
+  color: var(--text-light-muted);
+  font-size: 0.88rem;
+}
+
+/* ==========================================================================
+   SECTION 6 – FOR TEACHERS
+   ========================================================================== */
+.teachers-section {
+  background-color: var(--bg-parchment);
+}
+
+.teacher-cta-featured {
+  background: linear-gradient(135deg, var(--bg-navy) 0%, var(--bg-navy-light) 100%);
+  color: var(--text-light);
+  border: 1px solid rgba(197, 160, 89, 0.5);
+  border-radius: var(--radius-lg);
+  padding: 2.1rem 2.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+  box-shadow: var(--shadow-strong);
+}
+
+.cta-featured-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--bg-navy-dark);
+  background: var(--accent-gold);
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.7rem;
+}
+
+.teacher-cta-content h3 {
+  color: var(--text-light);
+  font-size: 1.65rem;
+  margin-bottom: 0.45rem;
+}
+
+.teacher-cta-content p {
+  color: var(--text-light-muted);
+  max-width: 580px;
+}
+
+.teacher-cta-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.teachers-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+}
+
+.teachers-info-card,
+.teachers-objectives-card {
+  background: #fbf7ef;
+  border: 1px solid rgba(197, 160, 89, 0.3);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.teachers-info-card h3,
+.teachers-objectives-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+}
+
+.specs-list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.spec-row {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 0.75rem;
+  font-size: 0.92rem;
+}
+
+.spec-row dt {
+  font-weight: 700;
+  color: var(--bg-navy);
+}
+
+.spec-row dd {
+  color: var(--text-muted);
+}
+
+.objectives-list {
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+/* ==========================================================================
+   SECTION 7 – FINAL CALL TO ACTION & FOOTER
+   ========================================================================== */
+.final-cta-section {
+  background: linear-gradient(135deg, var(--accent-burgundy) 0%, var(--bg-navy) 100%);
+  color: var(--text-light);
+  text-align: center;
+}
+
+.final-cta-title {
+  color: var(--text-light);
+  font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+  max-width: 780px;
+  margin: 0 auto 0.75rem;
+}
+
+.final-cta-subtitle {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--accent-gold-light);
+  margin-bottom: 2rem;
+}
+
+.site-footer {
+  background: var(--bg-navy-dark);
+  color: var(--text-light-muted);
+  padding: 2.75rem 0;
+  border-top: 1px solid rgba(197, 160, 89, 0.25);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.1rem;
+}
+
+.footer-brand strong {
+  font-family: var(--font-display);
+  color: var(--text-light);
+  letter-spacing: 0.05em;
+}
+
+.footer-brand p {
+  font-size: 0.88rem;
+  margin-top: 0.25rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+  font-size: 0.88rem;
+}
+
+.footer-links a:hover {
+  color: var(--accent-gold-light);
+}
+
+.footer-note {
+  font-size: 0.78rem;
+  max-width: 680px;
+  opacity: 0.75;
+}
+
+/* ==========================================================================
+   ADMIN PANEL (admin.html)
+   ========================================================================== */
+.admin-body {
+  background: var(--bg-parchment);
+}
+
+.admin-container {
+  padding-top: 7rem;
+  padding-bottom: 4rem;
+}
+
+.admin-header {
+  max-width: 720px;
+  margin-bottom: 2.5rem;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.admin-card {
+  background: #fbf7ef;
+  border: 1px solid rgba(197, 160, 89, 0.35);
+  border-radius: var(--radius-md);
+  padding: 1.9rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1.1rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--bg-navy);
+}
+
+.form-group input,
+.form-group textarea {
+  font-family: inherit;
+  font-size: 0.94rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgba(14, 30, 54, 0.22);
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  color: var(--text-dark);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: 2px solid var(--accent-gold);
+  border-color: var(--accent-gold);
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.admin-status {
+  margin-top: 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent-forest);
+  min-height: 1.2rem;
+}
+
+.admin-preview-heading {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.teacher-cta-featured.preview-mode {
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+  padding: 1.6rem;
+}
+
+.admin-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .worlds-grid,
+  .timeline-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mission-grid,
+  .teachers-layout,
+  .admin-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .teacher-cta-featured {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .teacher-cta-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .mobile-menu-toggle {
+    display: flex;
+  }
+
+  .main-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: rgba(9, 19, 36, 0.98);
+    padding: 1.25rem 1.5rem 1.5rem;
+    border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+    display: none;
+  }
+
+  .main-nav.is-open {
+    display: block;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .clue-buttons-row,
+  .leaderboards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .spec-row {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .worlds-grid,
+  .timeline-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .world-card {
+    height: 360px;
+  }
+
+  .demo-case-card {
+    padding: 1.4rem;
+  }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

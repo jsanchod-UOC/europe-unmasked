@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel – Europe Unmasked</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-body">
+  <header class="site-header scrolled">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Back to Europe Unmasked">
+        <span class="brand-text">EUROPE <span class="brand-accent">UNMASKED</span> · ADMIN</span>
+      </a>
+      <a href="index.html#teachers" class="btn btn-secondary">← Back to Website</a>
+    </div>
+  </header>
+
+  <main class="container admin-container">
+    <div class="admin-header">
+      <span class="section-kicker">Configuration Panel</span>
+      <h1 class="section-title">Teacher Contact Banner</h1>
+      <p class="section-subtitle">
+        Edit the "Interested in joining? Get in touch!" box shown at the top of the <strong>For Teachers</strong> section. Changes are saved in this browser and can also be copied into <code>config.js</code>.
+      </p>
+    </div>
+
+    <div class="admin-grid">
+      <form id="admin-contact-form" class="admin-card">
+        <div class="form-group">
+          <label for="cfg-title">Heading</label>
+          <input type="text" id="cfg-title" required>
+        </div>
+
+        <div class="form-group">
+          <label for="cfg-description">Description</label>
+          <textarea id="cfg-description" rows="4" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="cfg-email">Contact Email</label>
+          <input type="email" id="cfg-email" placeholder="name@school.edu">
+        </div>
+
+        <div class="form-group">
+          <label for="cfg-button-text">Email Button Text</label>
+          <input type="text" id="cfg-button-text">
+        </div>
+
+        <div class="form-group">
+          <label for="cfg-etwinning-link">eTwinning / Form URL</label>
+          <input type="url" id="cfg-etwinning-link" placeholder="https://...">
+        </div>
+
+        <div class="form-group">
+          <label for="cfg-etwinning-label">eTwinning / Form Link Label</label>
+          <input type="text" id="cfg-etwinning-label">
+        </div>
+
+        <div class="admin-actions">
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+          <button type="button" id="reset-config-btn" class="btn btn-outline-dark">Reset Defaults</button>
+        </div>
+
+        <p id="admin-status" class="admin-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="admin-card admin-preview-card">
+        <h2 class="admin-preview-heading">Live Preview</h2>
+        <div class="teacher-cta-featured preview-mode">
+          <div class="teacher-cta-content">
+            <span class="cta-featured-badge">Now Recruiting Partner Schools</span>
+            <h3 id="preview-title"></h3>
+            <p id="preview-description"></p>
+          </div>
+          <div class="teacher-cta-actions">
+            <a id="preview-email-btn" href="#" class="btn btn-primary"></a>
+            <a id="preview-link-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary"></a>
+          </div>
+        </div>
+        <p class="admin-note">
+          <strong>Tip:</strong> To make your changes permanent for every visitor on any computer, copy or download the generated <code>config.js</code> below and replace your existing file.
+        </p>
+
+        <div class="form-group" style="margin-top: 1.25rem;">
+          <label for="generated-config-code">Generated <code>config.js</code></label>
+          <textarea id="generated-config-code" rows="11" readonly spellcheck="false" style="font-family: monospace; font-size: 0.82rem; background: #0e1e36; color: #f4ede0; padding: 0.85rem;"></textarea>
+        </div>
+
+        <div class="admin-actions">
+          <button type="button" id="copy-config-btn" class="btn btn-primary">Copy config.js</button>
+          <button type="button" id="download-config-btn" class="btn btn-outline-dark">Download config.js</button>
+        </div>
+        <p id="export-status" class="admin-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
